@@ -13,10 +13,11 @@
 \newcolumntype{Z}{>{\centering\arraybackslash}X} % centered tabularx columns%=
 %\sisetup{per=frac,fraction=sfrac}
 
-\title{\huge Stewart platform: \\Kinematics analysis and experiment results}
-\author{Trung Kien Tran$^{1}$, Nghia Bao Nguyen Hoang$^{2}$, Duong Trung Ngo$^{2}$, Hoang Viet Dang$^{2}$,\\ Duc Cuong Vu$^{2}$, Danh Huy Nguyen$^{2}$, Tung Lam Nguyen$^{2}$, Trung Kien Nguyen$^{3}$, Vu Nguyen$^{3}$}
-\institute{$^{1}$ Institute of Military Technical Automation, Academy of Military Science and Technology \\ $^{2}$ School of Electrical and Electronic Engineering, Hanoi University of Science and Technology\\
-$^{3}$ Academy of Military Science and Technology}
+\title{\huge Lagrangian-based modeling and safety-critical controls \vspace{0.3cm}\\ for Stewart platforms under marine operations}
+\author{Duc Cuong Vu$^{1}$, Danh Huy Nguyen$^{1}$, Minh Nhat Vu$^{2,3,4}$, Tung Lam Nguyen$^{1}$,}
+\institute{$^{1}$ Motion Control and Applied Robotics Lab. (MoCAR), Sch. of Electrical and Electronic Engineering, Hanoi University of Science and Technology (HUST) \\ $^{2}$ Hanoi University of Science and Technology (HUST)\\
+$^{3}$ Automation and Control Institute (ACIN), TU Wien\\
+$^{3}$Austrian Institute of Technology (AIT) GmbH}
 \date{\today}
 
 % edit this depending on how tall your header is. We should make this scaling automatic :-/
@@ -40,65 +41,112 @@ $^{3}$ Academy of Military Science and Technology}
 			\begin{minipage}{.98\textwidth}  % tweaks the width, makes a new \textwidth
 				\parbox[t][\columnheight]{\textwidth}{ % must be some better way to set the the height, width and textwidth simultaneously
 					\begin{myblock}{Abstract}
-						This paper presents the kinematic analysis, experimental setup, and results of a 6-DOF Stewart platform. The platform is known for high load capacity, precision, and fast response. While inverse kinematics is straightforward, forward kinematics is more challenging. We propose an inverse-kinematics-based optimization method to solve forward kinematics, implemented in C for real-time purpose. The method is also extended to a 7-DOF serial arm for validation. Experiments using EtherCAT and OMRON devices confirm the method’s effectiveness for high-precision applications.
-						
-						Code available at
-						\begin{itemize}
-							\item \texttt{github.com/dc-vu/StewartPlatformForwardKinematics}
-							\item \texttt{github.com/dc-vu/7DOFsInverseKinematics}
-						\end{itemize}
-					\end{myblock}\vfill
-					\begin{myblock}{State-of-the-art}
-						\begin{itemize}
-							\item Stewart platform: 6-DOF parallel manipulator with high stiffness and accuracy; widely used in flight simulators, robotic surgery, and precision manufacturing.
-							\item Kinematic challenges:
+						{\small \section*{Abstract}
+							
 							\begin{itemize}
-								\item Inverse kinematics: straightforward and well-studied.
-								\item Forward kinematics: nonlinear, coupled, and lacks closed-form solution.
-							\end{itemize}
-							\item Existing approaches:
-							\begin{itemize}
-								\item Analytical methods: limited to specific configurations; may yield multiple or no real solutions.
-								\item Neural networks: fast inference but require large training datasets and suffer from poor generalization.
-								\item Optimization-based methods: formulate FK as a nonlinear least-squares problem; more adaptable to various setups.
-							\end{itemize}
-							\item Current limitations: real-time implementation and experimental validation are still underexplored in existing studies.
-							\item This work: proposes and tests optimization-based FK algorithms (Trust Region \& Levenberg-Marquardt) on real hardware using EtherCAT.
-						\end{itemize}
+								\item \textbf{Objective:} Develop a \textbf{6-DOF ship-mounted Stewart platform} to isolate vibrations caused by \textbf{waves, winds, and ocean currents}.
+								
+								\item \textbf{Modeling:}
+								\begin{itemize}
+									\item Adopt a \textbf{Lagrangian-based dynamic model} for the platform.
+									\item JONSWAP spectrum model of marine operation.
+								\end{itemize}
+								
+								\item \textbf{Control Design:}
+								\begin{itemize}
+									\item Apply the \textbf{Control Lyapunov Function (CLF)} for zero-error convergence and state stabilization.
+									\item Incorporate \textbf{Control Barrier Function (CBF)} and \textbf{Exponential CBF (ECBF)} constraints in a \textbf{Quadratic Programming (QP)} framework to ensure safety.
+									\item Integrate a \textbf{High-Gain Disturbance Observer (DOB)} to enhance robustness against external disturbances.
+								\end{itemize}
+								
+								\item \textbf{Validation:}
+								\begin{itemize}
+									\item Demonstrate the \textbf{accuracy and effectiveness} of the proposed control strategy by \textbf{MATLAB Simscape Multibody}.
+								\end{itemize}
+							\end{itemize}}
 					\end{myblock}\vfill
-					\begin{myblock}{Kinematics analysis}
+					\begin{myblock}{Ship-mounted Stewart platform}
 						\begin{figure}
 							\begin{minipage}{1\textwidth}
-								\centering\includegraphics[width=\textwidth]{img/Kinematics.png}
-								\caption{Kinematics analysis of Stewart platform. The red, green, and blue arrows are represented as the $Ox$, $Oy$, and $Oz$ axis, respectively.}
-								\label{fig: kinematics}
-							\end{minipage}
+							\centering
+							\scalebox{2}{\input{Figure1.tex}}
+							% \includegraphics[width = 0.8\linewidth]{Figure1.png}
+							\caption{Vibration isolation problem.}
+							\label{fig: SMSP}
+						\end{minipage}
 						\end{figure}
-						\vspace{1em}
 						\begin{itemize}
-							\item A Stewart platform consists of 6 legs connecting a fixed base frame $\{b\}$ and a moving frame $\{s\}$ (Figure \ref{fig: kinematics}).
-							\item Lower joints $B_i$ and upper joints $T_i$ are fixed in respective frames; leg lengths $l_i = \|L_i\|$ depend on pose $X = [x, y, z, \theta_x, \theta_y, \theta_z]^\top$.
-							
-							\item \textbf{Inverse Kinematics:} Given $X$, leg vectors
-							\[
-								L_i = P + T_i R_{bs}(\Theta) - B_i \text{ yield } l_i = \|L_i\|
-							\]  
-							
-							$\to$ IK is well-posed and analytical.
-							
-							\item \textbf{Forward Kinematics:} Given $\mathcal{L}_r = [l_1, ..., l_6]^\top$, solve 
-							\[\mathcal{L}(P, \Theta) = \mathcal{L}_r\]
-							
-							\item \textbf{Optimization Formulation:}
-							\[
-							g(\mathcal{L}_r) = \arg\min_{P, \Theta} \|\mathcal{L}(P, \Theta) - \mathcal{L}_r\|
-							\]
-							\item Trust Region and Levenberg-Marquardt methods are used for solving FK. C and Python implementations are available on GitHub.
-							
-							\item \textbf{Note:} Optimizers may converge to local minima. Validation of the solution is required.
-							
-							\item \textbf{Extension:} The same optimization principle is applied to solve inverse kinematics of a 7-DOF serial arm.
+							\item \small The Stewart platform is mounted on a ship deck or in an ocean vehicle. The vibration, which is caused by waves, wind, ..., is compensated by a 6 DOFs parallel robot platform to make a {balanced} platform.
 						\end{itemize}
+%						\begin{figure}
+%							\begin{minipage}{1\textwidth}
+%							\centering
+%							% \scalebox{1}{\input{img_floatingSP}} Ref. 
+%							\includegraphics[width = 0.7\linewidth]{Figure2.png}
+%							\caption{``How a Ship-Mounted Stewart platform works" illustration (Salzmann and Ampelmann (2010)).}
+%							\label{fig: illus}
+%						\end{minipage}
+%						\end{figure}
+					\begin{itemize}
+						\item \small The platform generates an opposite motion using its actuators, effectively canceling out the disturbance to maintain the stability of the top surface.
+					\end{itemize}
+					
+				
+					\end{myblock}\vfill
+					\begin{myblock}{Lagrangian-based modeling}
+						\small{
+						\begin{itemize}
+							\item Generalized coordinates are defined.
+							\begin{align}
+								\mathbf{q} = \begin{bmatrix}
+									x & y & z & \theta_x & \theta_y & \theta_z
+								\end{bmatrix}^\top; \mathbf{q}_m = \begin{bmatrix}
+									x_m & y_m & z_m & \phi_x & \phi_y & \phi_z
+								\end{bmatrix}^\top; \mathbf{x} = \begin{bmatrix}
+									\mathbf{q}^\top & \mathbf{q}_m^\top
+								\end{bmatrix}^\top \notag
+							\end{align}
+						\item External forces
+						\begin{align}
+							\mathbf{F}_{\text{ext}} = \begin{bmatrix}
+								\mathbf{J}\mathbf{F}^\top &
+								\mathbf{F_{\mathrm{ocean}}} ^\top
+							\end{bmatrix}^\top \notag
+						\end{align}
+						\item Lagrangian mechanics
+						\begin{align}
+							\dfrac{\text{d}}{\text{d}t}\dfrac{\partial \mathcal{L}}{\partial \dot{\mathbf{x}}} - \dfrac{\partial \mathcal{L}}{\partial \mathbf{x}} = \mathbf{F}_{\text{ext}} \quad \to \quad
+							\mathbf{M}(\mathbf{x})\ddot{\mathbf{x}} + \mathbf{C}(\mathbf{x}, \dot{\mathbf{x}})\dot{\mathbf{x}} + \mathbf{G}(\mathbf{x}) = \mathbf{F}_{\text{ext}} \notag
+						\end{align}
+						\item Decompose into two smaller subsystems
+						\begin{align}
+							\mathbf{M}_{11}\ddot{\mathbf{q}} + \mathbf{M}_{12}\ddot{\mathbf{q}}_m + \mathbf{C}_{11}\dot{\mathbf{q}} + \mathbf{C}_{12}\dot{\mathbf{q}}_m + \mathbf{G}_1 = \mathbf{J}^\top\mathbf{F}\notag\\
+							\mathbf{M}_{12}\ddot{\mathbf{q}} + \mathbf{M}_{22}\ddot{\mathbf{q}}_m + \mathbf{C}_{21}\dot{\mathbf{q}} + \mathbf{C}_{22}\dot{\mathbf{q}}_m + \mathbf{G}_2 = \mathbf{F}_{\mathrm{ocean}} \notag
+						\end{align}
+						\end{itemize}}
+					\begin{figure}
+						\begin{minipage}{1\textwidth}
+						\centering
+						\includegraphics[width=0.7\textwidth]{Figure8.png}
+						\caption{System modeling description}
+						\label{fig: system description}
+					\end{minipage}
+					\end{figure}					
+				\begin{itemize}
+					\item The wave energy distribution follows the JONSWAP spectrum:
+					\begin{align}
+						S(\varpi) = \alpha g^2 \varpi^{-5}
+						\exp\!\left[-\dfrac{5}{4}\!\left(\dfrac{\varpi_p}{\varpi}\right)^4\right]
+						\gamma^{\,r}, \quad r = \exp\!\left[-\dfrac{(\varpi - \varpi_p)^2}{2\sigma^2 \varpi_p^2}\right]. \notag\\
+						a_i = \sqrt{2 S(\varpi_i) \, \Delta \varpi}, \notag
+					\end{align}
+					The irregular wave elevation $\rho(t) = \sum_{i=1}^{N} a_i \cos(\varpi_i t + \phi_i)$
+					
+					\item Finally, the ocean disturbance forces acting on the ship or platform are
+					\begin{align}
+						F_{\mathrm{ocean}} = \Xi(\rho) \notag
+					\end{align}
+				\end{itemize}
 					\end{myblock}\vfill
 		}\end{minipage}\end{beamercolorbox}
 	\end{column}
@@ -106,160 +154,75 @@ $^{3}$ Academy of Military Science and Technology}
 		\begin{beamercolorbox}[center]{postercolumn}
 			\begin{minipage}{.98\textwidth} % tweaks the width, makes a new \textwidth
 				\parbox[t][\columnheight]{\textwidth}{ % must be some better way to set the the height, width and textwidth simultaneously
-					\begin{myblock}{Numerical evaluation}
-						
+					\begin{myblock}{Safety-critical control}
+						\small
 						\begin{itemize}
-							\item \textbf{Results on Stewart Platform (6-DOF):}
-							\begin{itemize}
-								\item Levenberg-Marquardt is $>50\times$ faster than Trust Region
-								\item Reduces iterations by $>100\times$
-								\item Higher robustness and accuracy
-							\end{itemize}
-							
-							\item \textbf{Results on Serial Arm (7-DOF):}
-							\begin{itemize}
-								\item $30\times$ faster in execution time
-								\item $50\times$ fewer iterations
-								\item Lower error and no failure observed
-							\end{itemize}
+							\item \textbf{Error model} $\mathbf{\chi} = \begin{bmatrix}
+								\mathbf{e}^\top & \dot{\mathbf{e}}^\top
+							\end{bmatrix}^\top \in \mathbb{R}^{12\times 1}$ and reference $\mathbf{q}_r = \begin{bmatrix}
+								\mathbf{R}_{bm}^{-1}(\mathbf{P}_s^{b|}{}^{\text{ref}} - \mathbf{P}_m^b)\\
+								\mathbf{R}_{bm}^{-1}(\mathbf{\phi}_s^{b|}{}^{\text{ref}} - \mathbf{\phi}_m^b)
+							\end{bmatrix}$
+							\begin{align}
+								\dot{\mathbf{\chi}} \quad = f(\mathbf{\chi}) + g(\mathbf{\chi})\tau + d(\mathbf{\chi}, t) \quad	= f(\mathbf{\chi}) + g(\mathbf{\chi})(\tau + \omega(\mathbf{\chi}, t))\notag
+							\end{align}
+							\item \textbf{Disturbance observer (DOB) {design}}
+							\begin{align}
+								\hat{d} = k_dz_d - \epsilon_d; \quad  \dot{z}_d = v_d + d; \quad \dot{\epsilon}_d = -k_d\epsilon_d + k_d v_d + k_d^2 z_d \notag
+							\end{align}
 						
-							\item \textbf{Hardware:} Laptop CPU Ryzen 7 5600U @ 1.7GHz
+							\item \textbf{Optimization problem with relax variable}
+							\begin{align}
+							\tau^* = \mathrm{argmin}_{\tau} \quad &  (\tau - \tau_{\mathrm{ref}})^\top \mathbf{H} (\tau - \tau_{\mathrm{ref}}) + k_{\xi}\xi^2 \notag\\
+							\mathrm{s.t. } \qquad  &\tau \in \mathcal{T}, \quad 0 \leq \xi \leq\xi_{\max} \notag
+						\end{align}
+							with the constraints
+							\begin{itemize}
+								\item \textbf{Relaxed CLF constraint} \hspace{1cm} $$L_fV + L_gV(\tau + \omega) \leq - \lambda V + \xi$$
+								or \textbf{Relaxed Robust CLF constraint with DOB} \hspace{1cm} $$L_fV + L_gV(\tau + \hat{\omega}) + \|L_gV\|M_{\omega} \leq -\lambda V + \xi$$
+								\item \textbf{CBF constraints} \hspace{1cm} $$L_fB + L_gB(\tau + \omega) \geq - \alpha(B(\mathbf{\chi}))$$ \\
+								or \textbf{Robust CBF constraints with DOB} \hspace{1cm} $$L_fB + L_gB(\tau + \hat{\omega}) - \|L_gB\|M_{\omega} \geq -\alpha(B(\mathbf{\chi}))$$
+								or \textbf{Exponential CBF constraints} \hspace{1cm} $$L_f^rB + L_gL_f^{r-1}B(\tau + \omega) \geq - K_{\alpha}\eta(\mathbf{\chi})$$
+								or \textbf{Robust Exponential CBF constraints with DOB} \hspace{1cm} $$L_f^rB + L_gL_f^{r - 1}B(\tau + \hat{\omega}) - \|L_gL_f^{r - 1}\|M_{\omega} \geq -K_{\alpha}\eta(\mathbf{\chi})$$
+							\end{itemize}
 						\end{itemize}
-					\vspace{1em}
-					\begin{minipage}{0.65\linewidth}
-						{
-							\fontsize{20pt}{30pt}\selectfont
-							\begin{table}
-								\centering
-								\caption{Comparison between Trust Region and Levenberg-Marquardt methods on Inverse/Forward kinematics problems}
-								\label{tab: performance}
-								\renewcommand{\arraystretch}{1.2}
-								\begin{tabular}{c c cc cc }
-									\hline
-									\hline
-									\multirow{2}{*}{\textbf{Method}} & \multirow{2}{*}{\textbf{Metric}} & \multicolumn{2}{c }{\textbf{Stewart platform (6DOFs)}} & \multicolumn{2}{c }{\textbf{7DOFs serial robot arm}} \\
-									% \cline{3-6}
-									& & Near solution & Home position & Near solution & Home position \\
-									\hline
-									
-									\multirow{4}{*}{\textbf{Trust Region}} 
-									& Avg. time ($\mu$s)   & 949.334   & 1157.346   & 3526.206   & 3763.735     \\
-									& Avg. error           & $6.8 \times 10^{-3}$ & $15.9 \times 10^{-3}$ & $2.86 \times 10^{-3}$ & $11.6 \times 10^{-3}$ \\
-									& Avg. iteration       & 148.26     & 179.5      & 186.32     & 197.67    \\
-									& Failures             & 0\%        & $\approx$ 0.5\%        & 0\%        & 0\%       \\
-									\hline
-									\multirow{4}{*}{\textbf{LM}} 
-									& Avg. time ($\mu$s)   & 14.118     & 23.243     & 109.255    & 151.502   \\
-									& Avg. error           & $88 \times 10^{-6}$ & $47 \times 10^{-6}$ & $66 \times 10^{-6}$ & $61 \times 10^{-6}$ \\
-									& Avg. iteration       & 1.003      & 1.994      & 4.594      & 6.797     \\
-									& Failures             & 0\%        & 0\%        & 0\%        & 0\%       \\
-									\hline
-									\hline
-								\end{tabular}
-							\end{table}
-						}
-					\end{minipage}
-					\hfill
-					\begin{minipage}{0.30\linewidth}
-						\begin{figure}[H]
+						\begin{figure}
+							\begin{minipage}{1\textwidth}
 							\centering
-							\scalebox{2}{\fontsize{12pt}{20pt}\selectfont
-								\begin{tikzpicture}
-									\begin{axis}[
-										axis lines=middle,
-										% xlabel={$x$}, ylabel={$y$},
-										xmin=-3.5, xmax=8,
-										ymin=-3, ymax=10,
-										samples=200,
-										domain=-3.5:4.5,
-										legend style={at={(0.5,-0.15)},anchor=north},
-										xtick=\empty, ytick=\empty,
-										axis line style={->}
-										]
-										
-										% Define the function f(x)
-										\addplot[blue, thick, domain=-3.5:4.5] {-(x + 0)*(x + 1)*(x - 1) + 2*3*1} node[pos=0.85, above right] {$f(x)$};
-										
-										% Define the absolute value of f(x)
-										\addplot[red, thick, domain=-3.5:4.5, dashed] {abs(-(x + 0)*(x + 1)*(x - 1) + 2*3*1} node[pos=0.9, above right] {$|f(x)|$};
-										
-										% Coordinates of local extremum xl and zero crossing xg
-										\coordinate (xl) at (axis cs:-0.577, 6-0.38);
-										\coordinate (xg) at (axis cs:2,0);
-										
-										
-										\coordinate (t0) at (axis cs:2.6,8.976);
-										
-										% Mark xl (local extremum of f)
-										\filldraw[blue] (xl) circle (2pt);
-										\node[below] at (xl) {$x_l$ (local min.)};
-										
-										% Mark xg (global extremum of |f|)
-										\filldraw[red] (xg) circle (2pt);
-										\node[below left] at (xg) {$x_g$ (global min.)};
-										
-										\node[left] at (t0) {\color{red}$t_0$};
-										
-										\addplot[green, thick, domain=1.8:4.5, dashed] {-(x-0.5 + 0)*(x-0.5 + 1)*(x-0.5 - 1) + 2*3*1} node[pos=0.13, above right] { $f(x)\, \mathrm{ at }\, t_0 + \Delta t$};
-										
-										% Define the absolute value of f(x)
-										\addplot[blue, thick, domain=1.8:4.5, dotted] {abs(-(x-0.5 + 0)*(x-0.5 + 1)*(x-0.5 - 1) + 2*3*1} node[pos=0.1, above right] { $|f(x)|\, \mathrm{ at }\, t_0 + \Delta t$};
-										
-										% Vertical line from xg to intersection with green curve
-										\draw[dashed] (axis cs:2, 0) -- (axis cs:2, 4.125);
-										\node[right] at (axis cs:2, 4.125) { $\leftarrow$ initial guess};
-										\filldraw[black] (axis cs:2, 4.125) circle (1pt);
-										
-									\end{axis}
-								\end{tikzpicture}
-							}
-							\caption{Local and global minimum illustration.}
-							\label{fig: optimization}
+							\includegraphics[width = 0.8\textwidth]{Figure10.png}
+							\caption{MATLAB/Simscape model for verification illustration control structure depiction.}
+							\label{fig: verification matlab}
+						\end{minipage}
 						\end{figure}
-					\end{minipage}
-					\begin{itemize}
-						\item \fontsize{23pt}{30pt}\selectfont The performance of the proposed algorithm could be significantly increased by using the flag \texttt{-O2} when compiling by \texttt{gcc}. 
-						
-						The average time of Levenberg-Marquardt can reduce to about 2-3 $\mu$s without failures.
-					\end{itemize}
+
 					\end{myblock}\vfill
 				
-					\begin{myblock}{Experiment setup and results}
-						\begin{itemize}
-							\item \textbf{Robot:} 6-DOF Stewart platform actuated by 6 linear cylinders.
-							\item \textbf{Actuation:}
-							\begin{itemize}
-								\item Each cylinder is driven by an OMRON AC servo motor.
-								\item Upper joints: 3 DOFs; lower joints: 2 DOFs.
-								\item Prismatic joints allow full 6-DOF spatial motion.
-							\end{itemize}
-							\item \textbf{Control System:}
-							\begin{itemize}
-								\item Motors are controlled via OMRON servo drivers (EtherCAT slaves).
-								\item Master: OMRON NJ501-1300 PLC.
-								\item Communication with monitoring PC via Ethernet.
-							\end{itemize}
-						\end{itemize}
-						\vspace{1em}
+					\begin{myblock}{Simulation results}
 						\begin{figure}
 							\begin{minipage}{\textwidth}
-								\centering\includegraphics[width=0.9\textwidth]{img/experiment_setup.pdf}
-								\caption{Experiment setup of Steawrt platform at Motion Control and Applied Robot Laboratoty (MoCAR, HUST).}
-							\end{minipage}
+							\centering
+							\includegraphics[width=0.97\linewidth]{Figure11}
+							\caption{Performance of Control Barrier Function under four parameters of function $\alpha(\bullet)$}
+							\label{fig:figure11}
+						\end{minipage}
 						\end{figure}
-						\vspace{1em}
-						\begin{itemize}
-							\item Experiment results
-						\end{itemize}
+					
+					\begin{figure}
+						\begin{minipage}{\textwidth}
+							\centering
+							\includegraphics[width=0.97\linewidth]{Figure13}
+							\caption{Response of $z$-axis with and without the constraint under the unknown time-varying external disturbance.}
+							\label{fig:figure13}
+						\end{minipage}
+					\end{figure}
+					
 						\begin{figure}
-							\begin{subfigure}{0.48\textwidth}
-								\centering\includegraphics[width=\textwidth]{img/result1.pdf}
-							\end{subfigure}
-							\hfill
-							\begin{subfigure}{0.48\textwidth}
-								\centering\includegraphics[width=\textwidth]{img/result2.pdf}
-							\end{subfigure}
-							\caption{Experiment results of leg length tracking performance of servo controllers and forward kinematics calculated.}
+							\begin{minipage}{\textwidth}
+								\centering
+								\includegraphics[width=0.97\linewidth]{Figure12}
+								\caption{Performance of Exponential CBF compared with the CBF in $z$-axis constraint}
+								\label{fig:figure12}
+							\end{minipage}
 						\end{figure}
 					\end{myblock}\vfill
 				

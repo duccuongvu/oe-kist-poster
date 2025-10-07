@@ -1,6 +1,6 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.7.9)  22 JUL 2025 14:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2025.9.27)  7 OCT 2025 18:59
 entering extended mode
- \write18 enabled.
+ restricted \write18 enabled.
  %&-line parsing enabled.
 **poster.tex
 (./poster.tex
@@ -1460,7 +1460,7 @@ Package: inputenc 2021/02/14 v1.3d Input encoding file
 Package: babel 2022/01/26 3.70 The Babel package
 \babel@savecnt=\count360
 \U@D=\dimen341
-\l@unhyphenated=\language31
+\l@unhyphenated=\language7
 
 (/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
 \bbl@readstream=\read3
@@ -1590,70 +1590,6 @@ Package: tabularx 2020/01/15 v2.11c `tabularx' package (DPC)
 \TX@cols=\count377
 \TX@ftn=\toks53
 )
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\\' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 17.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 17.
-
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 17.
@@ -1853,28 +1789,32 @@ File: pgflibrarypatterns.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 zlibrarydecorations.markings.code.tex
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
 decorations.markings.code.tex))
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\new@ifnextchar' on input line 36.
+
 (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerpatchparalist.sty)
 (./poster.aux)
 \openout1 = `poster.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 35.
-LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 36.
+LaTeX Font Info:    ... okay on input line 36.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1932,7 +1872,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 35.
+Package hyperref Info: Link coloring OFF on input line 36.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
@@ -1945,56 +1885,56 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count395
 )
-LaTeX Info: Redefining \ref on input line 35.
-LaTeX Info: Redefining \pageref on input line 35.
-LaTeX Info: Redefining \nameref on input line 35.
+LaTeX Info: Redefining \ref on input line 36.
+LaTeX Info: Redefining \pageref on input line 36.
+LaTeX Info: Redefining \nameref on input line 36.
 
 (./poster.out) (./poster.out)
 \@outlinefile=\write5
 \openout5 = `poster.out'.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 35.
+(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 36.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 35.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 36.
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 35.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 35.
+(Font)                  OT1/cmss/m/n --> OT1/cmr/m/n on input line 36.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 35.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 35.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 35.
+(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 36.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 35.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/m/n on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 35.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 35.
+(Font)                  OT1/cmss/bx/n --> OT1/cmss/m/n on input line 36.
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 35.
+(Font)                  OT1/cmr/m/it --> OT1/cmss/m/it on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 35.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 35.
+(Font)                  OT1/cmr/bx/it --> OT1/cmss/m/it on input line 36.
+LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 35.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 35.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/m/n on input line 36.
 LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 35.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 36.
 LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 35.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 35.
+(Font)                  OT1/cmss/b/n --> OT1/cmr/b/n on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 35.
+(Font)                  OT1/cmss/b/n --> OT1/cmss/b/n on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 35.
+(Font)                  OT1/cmss/m/n --> OT1/cmss/b/n on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 35.
+(Font)                  OT1/cmss/m/it --> OT1/cmss/b/it on input line 36.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 35.
+(Font)                  OT1/cmtt/m/n --> OT1/cmtt/b/n on input line 36.
 
 (/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
 -English.dict
@@ -2026,7 +1966,7 @@ File: translations-basic-dictionary-english.trsl (english translation file `tra
 nslations-basic-dictionary')
 )
 Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 35.
+or `english'. on input line 36.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: float package is loaded.
 Package caption Info: End \AtBeginDocument code.
@@ -2035,195 +1975,213 @@ Package pgfplots notification 'compat/show suggested version=true': document ha
 s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 (./poster.nav)
-LaTeX Font Info:    Calculating math sizes for size <16.8> on input line 35.
+LaTeX Font Info:    Calculating math sizes for size <41.8> on input line 36.
 
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <16.8> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 35.
-
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <11.75995> not available
-
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 35.
-
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <8.4> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 35.
-
-LaTeX Font Info:    Calculating math sizes for size <41.8> on input line 35.
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <41.8> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 35.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 36.
 
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <29.25987> not available
 
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 35.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 36.
 
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <20.9> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 35.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 36.
 
-LaTeX Font Info:    Calculating math sizes for size <29.04> on input line 35.
+LaTeX Font Info:    Calculating math sizes for size <29.04> on input line 36.
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <29.04> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 35.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 36.
 
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <20.3279> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 35.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 36.
 
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <14.51999> not available
 
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 35.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 36.
 
-<img/logo-hust.png, id=14, 1204.5pt x 1806.75pt>
+LaTeX Font Info:    Calculating math sizes for size <16.8> on input line 36.
+
+LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <16.8> not available
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 36.
+
+
+LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <11.75995> not available
+
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 36.
+
+
+LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <8.4> not available
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 36.
+
+<img/logo-hust.png, id=18, 1204.5pt x 1806.75pt>
 File: img/logo-hust.png Graphic file (type png)
 <use img/logo-hust.png>
-Package pdftex.def Info: img/logo-hust.png  used on input line 35.
+Package pdftex.def Info: img/logo-hust.png  used on input line 36.
 (pdftex.def)             Requested size: 155.2672pt x 232.90079pt.
-<img/logo-AMST.png, id=16, 421.575pt x 352.31625pt>
+<img/logo-AMST.png, id=20, 225.84375pt x 225.84375pt>
 File: img/logo-AMST.png Graphic file (type png)
 <use img/logo-AMST.png>
-Package pdftex.def Info: img/logo-AMST.png  used on input line 35.
-(pdftex.def)             Requested size: 278.7035pt x 232.9165pt.
+Package pdftex.def Info: img/logo-AMST.png  used on input line 36.
+(pdftex.def)             Requested size: 232.9318pt x 232.9318pt.
 
-Overfull \hbox (50.59032pt too wide) detected at line 35
-[][][] $[]$[][][][][][][][] $[]$[][][][][][][][] $[]$[][][][][][][][] $[]$[][][
-][][][] 
+Overfull \hbox (62.54646pt too wide) detected at line 36
+[][][] $[]$[][][][][][][][] $[]$[][][][][][] 
  []
 
-LaTeX Font Info:    Calculating math sizes for size <34.83> on input line 274.
+LaTeX Font Info:    Calculating math sizes for size <34.83> on input line 237.
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <34.83> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 237.
 
 
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <24.38089> not available
 
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 237.
 
 
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <17.415> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 237.
 
 
-<img/Kinematics.png, id=17, 1422.81563pt x 582.67688pt>
-File: img/Kinematics.png Graphic file (type png)
-<use img/Kinematics.png>
-Package pdftex.def Info: img/Kinematics.png  used on input line 274.
-(pdftex.def)             Requested size: 943.37819pt x 386.34612pt.
-LaTeX Font Info:    Calculating math sizes for size <20.16> on input line 274.
+(./Figure1.tex
+<Figure1.jpg, id=21, 1192.455pt x 705.63625pt>
+File: Figure1.jpg Graphic file (type jpg)
+<use Figure1.jpg>
+Package pdftex.def Info: Figure1.jpg  used on input line 9.
+(pdftex.def)             Requested size: 324.1506pt x 191.93481pt.
+LaTeX Font Info:    Calculating math sizes for size <11> on input line 59.
+
+
+LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <11> not available
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 59.
+
+
+LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <7.69997> not available
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 59.
+
+
+LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <5.5> not available
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 59.
+
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <11> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 65.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <7.69997> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 65.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <5.5> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 65.
+)
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <34.83> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
+
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <24.38089> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
+
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <17.415> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
+
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <29.04> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
+
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <20.3279> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
+
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <14.51999> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
+
+<Figure8.png, id=22, 647.41875pt x 475.02469pt>
+File: Figure8.png Graphic file (type png)
+<use Figure8.png>
+Package pdftex.def Info: Figure8.png  used on input line 237.
+(pdftex.def)             Requested size: 660.36185pt x 484.54774pt.
+<Figure10.png, id=23, 1289.56781pt x 577.40718pt>
+File: Figure10.png Graphic file (type png)
+<use Figure10.png>
+Package pdftex.def Info: Figure10.png  used on input line 237.
+(pdftex.def)             Requested size: 1000.45335pt x 447.9529pt.
+<Figure11.png, id=24, 1515.41156pt x 461.47406pt>
+File: Figure11.png Graphic file (type png)
+<use Figure11.png>
+Package pdftex.def Info: Figure11.png  used on input line 237.
+(pdftex.def)             Requested size: 1213.0466pt x 369.40506pt.
+LaTeX Font Info:    Calculating math sizes for size <20.16> on input line 237.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <20.16> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
+
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <14.11194> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
+
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <10.08> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
+
+
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <20.16> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 237.
 
 
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <14.11194> not available
 
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 237.
 
 
 
 LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <10.08> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
+(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 237.
 
 
-LaTeX Font Info:    Calculating math sizes for size <20> on input line 274.
+<Figure13.png, id=25, 1515.41156pt x 461.47406pt>
+File: Figure13.png Graphic file (type png)
+<use Figure13.png>
+Package pdftex.def Info: Figure13.png  used on input line 237.
+(pdftex.def)             Requested size: 1213.0466pt x 369.40506pt.
+<Figure12.png, id=26, 1515.41156pt x 461.47406pt>
+File: Figure12.png Graphic file (type png)
+<use Figure12.png>
+Package pdftex.def Info: Figure12.png  used on input line 237.
+(pdftex.def)             Requested size: 1213.0466pt x 369.40506pt.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <41.8> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
 
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <20> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <29.25987> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
 
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <20.9> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
 
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <16.8> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
 
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <13.99994> not available
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <11.75995> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
 
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
+LaTeX Font Info:    Font shape `OT1/cmss/b/n' in size <8.4> not available
+(Font)              Font shape `OT1/cmss/bx/n' tried instead on input line 237.
 
-
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <10> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
-
-
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <12> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
-
-
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <8> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
-
-
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <6> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
-
-
-
-Overfull \hbox (23.47397pt too wide) in paragraph at lines 274--274
- [] 
- []
-
-LaTeX Font Info:    Calculating math sizes for size <23> on input line 274.
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <23> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
-
-
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <16.09993> not available
-
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
-
-
-
-LaTeX Font Warning: Font shape `OT1/cmss/m/it' in size <11.5> not available
-(Font)              Font shape `OT1/cmss/m/sl' tried instead on input line 274.
-
-
-
-
-pdfTeX warning: /usr/bin/pdflatex (file ./img/experiment_setup.pdf): PDF inclus
-ion: found PDF version <1.7>, but at most version <1.5> allowed
-<img/experiment_setup.pdf, id=19, 1084.05pt x 722.7pt>
-File: img/experiment_setup.pdf Graphic file (type pdf)
-<use img/experiment_setup.pdf>
-Package pdftex.def Info: img/experiment_setup.pdf  used on input line 274.
-(pdftex.def)             Requested size: 1125.49811pt x 750.3552pt.
-<img/result1.pdf, id=20, 379.37134pt x 316.40309pt>
-File: img/result1.pdf Graphic file (type pdf)
-<use img/result1.pdf>
-Package pdftex.def Info: img/result1.pdf  used on input line 274.
-(pdftex.def)             Requested size: 600.26437pt x 500.70801pt.
-<img/result2.pdf, id=21, 382.77805pt x 316.67911pt>
-File: img/result2.pdf Graphic file (type pdf)
-<use img/result2.pdf>
-Package pdftex.def Info: img/result2.pdf  used on input line 274.
-(pdftex.def)             Requested size: 600.26437pt x 496.64127pt.
 File: img/logo-hust.png Graphic file (type png)
 <use img/logo-hust.png>
-Package pdftex.def Info: img/logo-hust.png  used on input line 274.
+Package pdftex.def Info: img/logo-hust.png  used on input line 237.
 (pdftex.def)             Requested size: 155.2672pt x 232.90079pt.
 File: img/logo-AMST.png Graphic file (type png)
 <use img/logo-AMST.png>
-Package pdftex.def Info: img/logo-AMST.png  used on input line 274.
-(pdftex.def)             Requested size: 278.7035pt x 232.9165pt.
+Package pdftex.def Info: img/logo-AMST.png  used on input line 237.
+(pdftex.def)             Requested size: 232.9318pt x 232.9318pt.
 
-Overfull \hbox (50.59032pt too wide) has occurred while \output is active
-[][][] $[]$[][][][][][][][] $[]$[][][][][][][][] $[]$[][][][][][][][] $[]$[][][
-][][][] 
+Overfull \hbox (62.54646pt too wide) has occurred while \output is active
+[][][] $[]$[][][][][][][][] $[]$[][][][][][] 
  []
 
 [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}
 
- <./img/logo-hust.png> <./img/logo-AMST.png> <./img/Kinematics.png> <./img/expe
-riment_setup.pdf> <./img/result1.pdf> <./img/result2.pdf>]
+ <./img/logo-hust.png> <./img/logo-AMST.png> <./Figure1.jpg> <./Figure8.png> <.
+/Figure10.png> <./Figure11.png> <./Figure13.png> <./Figure12.png>]
 \tf@nav=\write6
 \openout6 = `poster.nav'.
 
@@ -2235,35 +2193,35 @@ riment_setup.pdf> <./img/result1.pdf> <./img/result2.pdf>]
 
  (./poster.aux)
 Package rerunfilecheck Info: File `poster.out' has not changed.
-(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
+(rerunfilecheck)             Checksum: FB1ED6C089B5FA49C7079977941DAA20;83.
  ) 
 Here is how much of TeX's memory you used:
- 44530 strings out of 479654
- 1076183 string characters out of 5883417
- 1671799 words of memory out of 5000000
- 61829 multiletter control sequences out of 15000+600000
- 522366 words of font info for 221 fonts, out of 8000000 for 9000
- 309 hyphenation exceptions out of 8191
- 99i,28n,117p,729b,3348s stack positions out of 5000i,500n,10000p,200000b,80000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/shar
-e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texli
-ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmss17.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmssi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
-blic/amsfonts/cm/cmssi17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
-amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
-ts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
-cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/m
-sam10.pfb></usr/share/texmf/fonts/type1/public/tex-gyre/qplr.pfb></usr/share/te
-xlive/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist
-/fonts/type1/urw/times/utmr8a.pfb>
-Output written on poster.pdf (1 page, 1582872 bytes).
+ 44107 strings out of 480171
+ 1064332 string characters out of 5894489
+ 1519652 words of memory out of 5000000
+ 61254 multiletter control sequences out of 15000+600000
+ 514910 words of font info for 192 fonts, out of 8000000 for 9000
+ 59 hyphenation exceptions out of 8191
+ 99i,32n,117p,729b,1875s stack positions out of 5000i,500n,10000p,200000b,80000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmss12.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmss17.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmssbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmssi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmssi17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.p
+fb>
+Output written on poster.pdf (1 page, 855616 bytes).
 PDF statistics:
- 162 PDF objects out of 1000 (max. 8388607)
- 97 compressed objects within 1 object stream
- 6 named destinations out of 1000 (max. 500000)
- 73 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 129 PDF objects out of 1000 (max. 8388607)
+ 73 compressed objects within 1 object stream
+ 10 named destinations out of 1000 (max. 500000)
+ 91 words of extra memory for PDF output out of 10000 (max. 10000000)
 
